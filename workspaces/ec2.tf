@@ -5,13 +5,13 @@ resource "aws_instance" "terraform" {
     tags = merge(
       local.common_tags,
       {
-        Name = "${local.common_name}-tfvars-multi-env"
+        Name = "${local.common_name}-workspace"
       }
     )
     }
 
 resource "aws_security_group" "allow_all" {
-    name = "${local.common_name}-tfvars-multi-env"
+    name = "${local.common_name}-workspace"
 
 egress {
   from_port      = var.egress_from_port
@@ -30,7 +30,7 @@ egress {
     tags = merge(
       local.common_tags,
       {
-        Name = "${local.common_name}-tfvars-multi-env"
+        Name = "${local.common_name}-workspace"
       }
     )
 }
